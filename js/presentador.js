@@ -18,6 +18,7 @@
     $('#cnt').textContent = (i + 1) + ' / ' + S.length;
     location.hash = String(i + 1);
     push(); paint();
+    document.querySelectorAll('video.pv').forEach(v => { if (S[i].contains(v)) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
   }
   async function push() {
     const k = keyOf(S[i]); if (!clave || k === lastPush) return;
@@ -166,6 +167,7 @@
     else if (e.key === 'f' || e.key === 'F') fs();
     else if (e.key === 'o' || e.key === 'O') document.body.classList.toggle('sin-ov');
   });
+  document.querySelectorAll('video.pv').forEach(v => v.addEventListener('click', () => v.paused ? v.play() : v.pause()));
   addEventListener('resize', fit);
   if (A.DEMO) A.onLocal(pull);
   i = Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1);

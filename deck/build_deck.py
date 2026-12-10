@@ -599,7 +599,8 @@ def page(slides, screen):
 
 def base(anim): return [s_portada(anim), s_quien(), s_herramientas(), s_red(), s_hub(anim), s_antes(), s_mock(), s_incluye(), s_arranque(), s_demo()]
 pdf = base(False) + [s_cierre(11)]
-live = base(True) + qslides() + [s_cierre(11)]
+VIDEO = '''<section class="slide dark" data-title="Video de la plataforma"><video class="pv" src="media/propiman-demo.mp4" poster="media/propiman-demo.jpg" playsinline preload="auto" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover;background:#0D132D"></video></section>'''
+live = base(True) + [VIDEO] + qslides() + [s_cierre(11)]
 PRES = f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Propiman · Presentador</title><style>{CSS}</style><link rel="stylesheet" href="css/presentador.css"></head><body>{"".join(live)}
 <div class="ui pbar"><span class="net" id="net"></span><span id="cnt"></span><span id="pp"></span><button id="bE">Exportar respuestas</button><button id="bR">Reiniciar</button><button id="bF">Pantalla completa</button></div>
