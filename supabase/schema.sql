@@ -23,6 +23,9 @@ create table if not exists pmv_participantes (
   nombre     text not null,
   created_at timestamptz not null default now()
 );
+alter table pmv_participantes add column if not exists correo   text;
+alter table pmv_participantes add column if not exists ph       text;
+alter table pmv_participantes add column if not exists telefono text;
 
 create table if not exists pmv_respuestas (
   sesion_id      text not null references pmv_sesiones(id) on delete cascade,
@@ -45,14 +48,19 @@ language sql stable security definer set search_path = public as $$
   from pmv_sesiones where id = p_sesion and activa;
 $$;
 
-create or replace function pmv_unirse(p_sesion text, p_nombre text) returns uuid
+drop function if exists pmv_unirse(text, text);
+create or replace function pmv_unirse(p_sesion text, p_nombre text, p_correo text, p_ph text, p_tel text) returns uuid
 language plpgsql security definer set search_path = public as $$
-declare v uuid; n text := btrim(coalesce(p_nombre, ''));
+declare v uuid; n text := btrim(coalesce(p_nombre, '')); c text := lower(btrim(coalesce(p_correo, '')));
+        h text := btrim(coalesce(p_ph, '')); t text := btrim(coalesce(p_tel, ''));
 begin
   if not exists (select 1 from pmv_sesiones where id = p_sesion and activa) then raise exception 'sesion'; end if;
   if length(n) < 2 or length(n) > 60 then raise exception 'nombre'; end if;
+  if length(c) > 120 or c !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'correo'; end if;
+  if length(h) < 2 or length(h) > 100 then raise exception 'ph'; end if;
+  if t !~ '^\+?[0-9 ()-]{7,20}$' then raise exception 'telefono'; end if;
   if (select count(*) from pmv_participantes where sesion_id = p_sesion) >= 25 then raise exception 'cupo'; end if;
-  insert into pmv_participantes (sesion_id, nombre) values (p_sesion, n) returning id into v;
+  insert into pmv_participantes (sesion_id, nombre, correo, ph, telefono) values (p_sesion, n, c, h, t) returning id into v;
   return v;
 end $$;
 
@@ -88,7 +96,7 @@ begin
     return jsonb_build_object('ok', true);
   elsif p_op = 'resultados' then
     return jsonb_build_object(
-      'participantes', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'nombre', nombre) order by created_at)
+      'participantes', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'nombre', nombre, 'correo', correo, 'ph', ph, 'telefono', telefono) order by created_at)
                                  from pmv_participantes where sesion_id = p_sesion), '[]'::jsonb),
       'respuestas', coalesce((select jsonb_agg(jsonb_build_object('p', participante, 'q', pregunta, 'v', valor, 't', updated_at))
                               from pmv_respuestas where sesion_id = p_sesion), '[]'::jsonb));
@@ -100,9 +108,9 @@ begin
   raise exception 'op';
 end $$;
 
-revoke all on function pmv_estado(text), pmv_unirse(text, text), pmv_responder(text, uuid, text, jsonb),
+revoke all on function pmv_estado(text), pmv_unirse(text, text, text, text, text), pmv_responder(text, uuid, text, jsonb),
   pmv_mis_respuestas(text, uuid), pmv_admin(text, text, text, text) from public;
-grant execute on function pmv_estado(text), pmv_unirse(text, text), pmv_responder(text, uuid, text, jsonb),
+grant execute on function pmv_estado(text), pmv_unirse(text, text, text, text, text), pmv_responder(text, uuid, text, jsonb),
   pmv_mis_respuestas(text, uuid), pmv_admin(text, text, text, text) to anon, authenticated;
 
 -- ============================================================

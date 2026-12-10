@@ -31,7 +31,7 @@
 
   // ---------- respuestas
   function byPart() {
-    const m = {}; data.participantes.forEach(p => m[p.id] = { nombre: p.nombre, r: {} });
+    const m = {}; data.participantes.forEach(p => m[p.id] = { nombre: p.nombre, ph: p.ph, correo: p.correo, telefono: p.telefono, r: {} });
     data.respuestas.forEach(r => { if (m[r.p]) m[r.p].r[r.q] = r.v; });
     return Object.values(m);
   }
@@ -99,7 +99,7 @@
   function paint() {
     const s = S[i], k = s.dataset.key, g = k && P.porKey[k];
     const who = parts();
-    $('#pp').textContent = who.length ? who.map(p => p.nombre).join(', ') : 'Nadie conectado todavía';
+    $('#pp').textContent = who.length ? who.map(p => p.nombre + (p.ph ? ' · ' + p.ph : '')).join(', ') : 'Nadie conectado todavía';
     if (!g) { const ov = s.querySelector('.ov'); ov && ov.remove(); return; }
     if (s.classList.contains('qs')) {
       const done = who.some(p => g.items.some(it => has(p.r[it.id])));
@@ -125,7 +125,7 @@
   function md() {
     const L = ['# Sesión de valor Propiman · ' + new Date().toLocaleDateString('es-CO'), ''];
     byPart().forEach(p => {
-      L.push('## ' + p.nombre, '');
+      L.push('## ' + p.nombre + (p.ph ? ' · ' + p.ph : ''), '', '- Correo: ' + (p.correo || '—'), '- Teléfono: ' + (p.telefono || '—'), '');
       P.GRUPOS.forEach(g => { L.push('### ' + g.titulo); g.items.forEach(it => L.push('- ' + (it.label || it.id) + ': ' + resumen(it, p.r[it.id]))); L.push(''); });
     });
     return L.join('\n');

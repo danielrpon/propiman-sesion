@@ -26,7 +26,7 @@
 
   const api = DEMO ? {
     estado: async () => ({ actual: dl().actual, nombre: 'Sesión de práctica' }),
-    unirse: async (n) => { const o = dl(); const id = uid(); o.parts.push({ id, nombre: n }); ds(o); return id; },
+    unirse: async (d) => { const o = dl(); const id = uid(); o.parts.push({ id, nombre: d.nombre, correo: d.correo, ph: d.ph, telefono: d.telefono }); ds(o); return id; },
     responder: async (p, k, v) => { const o = dl(); o.resp[p + '|' + k] = { p, q: k, v, t: new Date().toISOString() }; ds(o); },
     mias: async (p) => { const o = dl(), r = {}; Object.values(o.resp).forEach(x => { if (x.p === p) r[x.q] = x.v; }); return r; },
     admin: async (clave, op, arg) => {
@@ -38,7 +38,7 @@
     }
   } : {
     estado: () => rpc('pmv_estado', { p_sesion: SES }),
-    unirse: (n) => rpc('pmv_unirse', { p_sesion: SES, p_nombre: n }),
+    unirse: (d) => rpc('pmv_unirse', { p_sesion: SES, p_nombre: d.nombre, p_correo: d.correo, p_ph: d.ph, p_tel: d.telefono }),
     responder: (p, k, v) => rpc('pmv_responder', { p_sesion: SES, p_part: p, p_pregunta: k, p_valor: v }),
     mias: (p) => rpc('pmv_mis_respuestas', { p_sesion: SES, p_part: p }),
     admin: (clave, op, arg) => rpc('pmv_admin', { p_sesion: SES, p_clave: clave, p_op: op, p_arg: arg ?? null })

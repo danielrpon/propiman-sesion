@@ -32,7 +32,7 @@ h1{font-size:clamp(24px,6vw,30px);line-height:1.15;font-weight:800;letter-spacin
 .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .scale .chip{justify-content:center;font-size:18px;padding:10px 0}
 .ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px}
-textarea,input[type=text],input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:600 16px/22px 'Manrope';color:var(--ink);background:#fff;resize:vertical}
+textarea,input[type=text],input[type=number],input[type=email],input[type=tel]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:600 16px/22px 'Manrope';color:var(--ink);background:#fff;resize:vertical}
 textarea{min-height:84px}
 .row{padding:12px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0;padding-top:0}
 .row .rl{font-weight:700;font-size:15px;margin-bottom:8px}
@@ -53,3 +53,4 @@ textarea{min-height:84px}
 .err{color:var(--deep);font-size:14px;margin-top:10px}
 .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:18px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.jf label{margin-top:14px}.jf label:first-child{margin-top:0}.jf .btn{margin-top:18px}.help.small{font-size:13px;margin-top:12px}

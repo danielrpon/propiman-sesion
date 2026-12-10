@@ -66,12 +66,23 @@
   function renderJoin(msg) {
     $('#prog').textContent = '';
     $('#app').innerHTML = `<p class="kick">Bienvenido</p><h1>Queremos <em>escucharle</em></h1><p class="help">Durante la presentación le haremos algunas preguntas cortas. Sus respuestas nos ayudan a diseñar Propiman para administradoras como la suya.</p>
-      <form id="jf" class="it"><label for="nm">Su nombre</label><input id="nm" type="text" autocomplete="given-name" maxlength="60" required placeholder="Nombre"><div style="height:12px"></div><button class="btn" type="submit">Entrar</button>${msg ? `<p class="err">${esc(msg)}</p>` : ''}</form>`;
+      <form id="jf" class="it jf" novalidate>
+        <label for="nm">Su nombre</label><input id="nm" type="text" autocomplete="name" maxlength="60" required placeholder="Nombre y apellido">
+        <label for="ph">Administradora o PH</label><input id="ph" type="text" autocomplete="organization" maxlength="100" required placeholder="Nombre de la administradora">
+        <label for="em">Correo electrónico</label><input id="em" type="email" inputmode="email" autocomplete="email" maxlength="120" required placeholder="nombre@empresa.com">
+        <label for="tl">Teléfono de contacto</label><input id="tl" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="300 000 0000">
+        <button class="btn" type="submit">Entrar</button>${msg ? `<p class="err">${esc(msg)}</p>` : ''}
+        <p class="help small">Solo Juan Camilo y Daniel ven estos datos. Los usamos para enviarle el resumen de la sesión.</p></form>`;
+    const KD = KP + '::datos'; try { const d = JSON.parse(localStorage.getItem(KD) || '{}'); ['nm', 'ph', 'em', 'tl'].forEach(k => d[k] && ($('#' + k).value = d[k])); } catch (x) {}
     $('#jf').addEventListener('submit', async (e) => {
-      e.preventDefault(); const n = $('#nm').value.trim(); if (n.length < 2) return;
+      e.preventDefault();
+      const d = { nombre: $('#nm').value.trim(), ph: $('#ph').value.trim(), correo: $('#em').value.trim().toLowerCase(), telefono: $('#tl').value.trim() };
+      try { localStorage.setItem(KD, JSON.stringify({ nm: d.nombre, ph: d.ph, em: d.correo, tl: d.telefono })); } catch (x) {}
+      const bad = d.nombre.length < 2 ? 'nm' : d.ph.length < 2 ? 'ph' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo) ? 'em' : !/^\+?[0-9 ()-]{7,20}$/.test(d.telefono) ? 'tl' : null;
+      if (bad) { renderJoin({ nm: 'Escriba su nombre.', ph: 'Escriba el nombre de la administradora.', em: 'Revise el correo electrónico.', tl: 'Revise el teléfono (solo números).' }[bad]); $('#' + bad).focus(); return; }
       e.submitter && (e.submitter.disabled = true);
-      try { pid = await A.unirse(n); try { localStorage.setItem(KP, pid); } catch (x) {} actual = null; tick(); }
-      catch (x) { renderJoin(x.code === 'sesion' ? 'La sesión no está abierta todavía.' : 'No pudimos entrar. Revise su conexión e intente de nuevo.'); }
+      try { pid = await A.unirse(d); try { localStorage.setItem(KP, pid); } catch (x) {} actual = null; tick(); }
+      catch (x) { renderJoin(x.code === 'sesion' ? 'La sesión no está abierta todavía.' : ['correo', 'telefono', 'ph', 'nombre'].includes(x.code) ? 'Revise los datos e intente de nuevo.' : 'No pudimos entrar. Revise su conexión e intente de nuevo.'); }
     });
   }
 
