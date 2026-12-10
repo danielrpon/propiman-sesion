@@ -208,7 +208,7 @@ em{font-family:'Playfair',Georgia,serif;font-style:italic;font-weight:600;color:
 .fc2 b{color:var(--coral-deep)}
 .hp{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;background:#fff;border-radius:100px}
 .hp.p1{border:1.5px solid rgba(255,91,110,.35);padding:8px 16px;font-size:15px;line-height:20px;font-weight:800;color:var(--midnight)}
-.hp.p2{border:1px solid #E0E3EB;padding:5px 12px;font-size:12.5px;line-height:17px;font-weight:700;color:#7A8299}
+.hp.p2{border:1px solid #E0E3EB;padding:5px 12px;font-size:12.5px;line-height:17px;font-weight:700;color:#5F6780}
 .hubicon{position:absolute;width:44px;height:56px}
 @media print{.cap,.ui{display:none!important}}
 '''
@@ -334,7 +334,7 @@ def hub_pills(ox=0, oy=0):
         out += f'<div class="hp p1" style="left:{X-ox:.0f}px;top:{Y-oy:.0f}px">{ico(ic,CORAL,16,2)}{name}</div>'
     for name,ic,x,y in HUB_S:
         X, Y = hub_xy(x, y)
-        out += f'<div class="hp p2" style="left:{X-ox:.0f}px;top:{Y-oy:.0f}px">{ico(ic,"#7A8299",13,2)}{name}</div>'
+        out += f'<div class="hp p2" style="left:{X-ox:.0f}px;top:{Y-oy:.0f}px">{ico(ic,"#5F6780",13,2)}{name}</div>'
     out += f'<img class="hubicon" src="img/propiman_icon.png" alt="Propiman" style="left:{HC[0]-ox-22}px;top:{HC[1]-oy-28}px">'
     return out
 
