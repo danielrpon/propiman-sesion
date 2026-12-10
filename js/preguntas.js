@@ -30,14 +30,14 @@
       items: [{ id: 'antes', tipo: 'matriz', filas: ['Facturar', 'Recaudar y conciliar', 'Cartera', 'Residentes', 'Informes al consejo'], opciones: TRIO }] },
 
     { key: 'q-tamano', bloque: 'Su operación', titulo: 'Su administradora, en rangos', ayuda: 'No necesitamos cifras exactas.',
-      items: [{ id: 'copropiedades', tipo: 'unica', label: 'Copropiedades', opciones: ['1 – 5', '6 – 15', '16 – 30', 'Más de 30'] },
-              { id: 'viviendas', tipo: 'unica', label: 'Viviendas en total', opciones: ['Menos de 300', '300 – 1.000', '1.000 – 3.000', 'Más de 3.000'] },
-              { id: 'equipo', tipo: 'unica', label: 'Personas en su equipo', opciones: ['1 – 2', '3 – 5', '6 – 10', 'Más de 10'] }] },
+      items: [{ id: 'copropiedades', tipo: 'unica', label: 'Copropiedades', opciones: ['1 – 10', '11 – 30', '31 – 60', '61 – 100', 'Más de 100'] },
+              { id: 'viviendas', tipo: 'unica', label: 'Viviendas en total', opciones: ['Menos de 1.000', '1.000 – 3.000', '3.000 – 8.000', '8.000 – 20.000', 'Más de 20.000'] },
+              { id: 'equipo', tipo: 'unica', label: 'Personas en su equipo', opciones: ['1 – 3', '4 – 10', '11 – 25', '26 – 50', 'Más de 50'] }] },
     { key: 'q-horas', bloque: 'Su operación', titulo: '¿Cuántas horas a la semana se le van a su equipo en…?', ayuda: 'Un cálculo aproximado basta.',
       items: [{ id: 'horas', tipo: 'horas', filas: [['fact', 'Facturación'], ['conc', 'Recaudo y conciliación'], ['cart', 'Cartera y cobro'], ['res', 'Residentes y PQR'], ['inf', 'Informes al consejo']] }] },
 
     { key: 'q-gasto', bloque: 'El valor', titulo: 'Lo que paga hoy', ayuda: 'En herramientas para administrar, al mes y en total.',
-      items: [{ id: 'gasto', tipo: 'unica', label: 'Gasto mensual en herramientas', opciones: ['Menos de $300 mil', '$300 – 700 mil', '$0,7 – 1,5 millones', '$1,5 – 3 millones', 'Más de $3 millones', 'No sé'] },
+      items: [{ id: 'gasto', tipo: 'unica', label: 'Gasto mensual en herramientas', opciones: ['Menos de $500 mil', '$0,5 – 1,5 millones', '$1,5 – 4 millones', '$4 – 10 millones', 'Más de $10 millones', 'No sé'] },
               { id: 'quien_paga', tipo: 'unica', label: '¿Quién lo paga?', opciones: ['La copropiedad', 'La administradora', 'Mixto'] }] },
     { key: 'q-modelo', bloque: 'El valor', titulo: '¿Cómo tendría más sentido cobrar?', ayuda: 'Toque en orden, del más lógico al menos lógico.',
       items: [{ id: 'modelo', tipo: 'orden', opciones: ['Por vivienda al mes', 'Por copropiedad, según su tamaño', 'Por módulo o servicio que use', 'Tarifa fija por administradora', 'Una base más un valor por vivienda'] },
