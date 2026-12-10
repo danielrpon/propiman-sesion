@@ -3,7 +3,7 @@
 #  → "Propiman - Para administradoras vX.pdf" en la carpeta superior (sin láminas de captura)
 import pathlib, subprocess, json
 
-VER = "v0.2"
+VER = "v0.3"
 sp = pathlib.Path(__file__).parent.parent   # raíz del repo (fonts/, img/)
 import os
 DRIVE = pathlib.Path(os.environ.get("PMV_SALIDA", str(sp/"_salida")))   # carpeta del PDF (la de Drive, por variable de entorno)
@@ -99,7 +99,8 @@ em{font-family:'Playfair',Georgia,serif;font-style:italic;font-weight:600;color:
 .tool{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px 10px 10px;font-size:15px;font-weight:700;white-space:nowrap}
 .tool .ic{width:38px;height:38px;border-radius:10px;background:#EEF1F8;display:flex;align-items:center;justify-content:center}
 .hand{position:absolute;font-family:'Playfair',Georgia,serif;font-style:italic;font-weight:600;font-size:22px;color:var(--coral-text)}
-.team{position:absolute;left:560px;top:380px;width:160px;height:160px;border-radius:50%;background:var(--coral-soft);border:2px solid var(--coral);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:16px;color:var(--coral-deep);text-align:center;line-height:20px}
+.team{position:absolute;left:550px;top:370px;width:180px;height:180px;z-index:3;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;font-weight:800;font-size:15px}
+.team span{background:var(--coral-soft);border-radius:10px;padding:2px 8px;color:var(--coral-deep);text-align:center;line-height:20px}
 /* lámina 4 · red */
 .net{position:absolute;left:64px;top:150px;width:1152px;height:430px;border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden}
 .pain{position:absolute;top:600px;width:270px;display:flex;gap:10px;align-items:flex-start}
@@ -252,6 +253,39 @@ def s_quien():
 <div class="prom" style="top:454px;border-bottom:0"><div class="ck">{ico("check","#fff",16,3)}</div><div><b>Más copropiedades, mismo equipo</b><p>El tiempo que se libera es capacidad para crecer o atender mejor.</p></div></div>
 <div class="num">2</div></section>'''
 
+def nudo(fuentes, cx=640, cy=460):
+    """Centro de la lámina 3: los hilos de cada herramienta entran al círculo y se enredan en un nudo;
+    el anillo vibra. Metáfora: todo termina amarrado a mano por el equipo (tensión, sobrecarga)."""
+    import math
+    ky=cy-22
+    pts=[]
+    for k in range(0,1441):
+        t=k/1440*8*math.pi
+        r=40*(0.55+0.22*math.sin(2.7*t+0.4)+0.15*math.sin(4.3*t+1.3)+0.08*math.sin(7.9*t))
+        ang=t+0.35*math.sin(1.3*t)
+        pts.append((cx+r*math.cos(ang), ky+r*0.72*math.sin(ang)))
+    d='M'+' L'.join(f'{x:.1f},{y:.1f}' for x,y in pts)
+    hilos=''
+    for (fx,fy) in fuentes:
+        ang=math.atan2(fy-ky, fx-cx)
+        x1,y1=cx+88*math.cos(ang), cy+88*math.sin(ang)
+        x2,y2=cx+30*math.cos(ang), ky+22*math.sin(ang)
+        mx,my=(x1+x2)/2+8*math.sin(ang*3), (y1+y2)/2+8*math.cos(ang*3)
+        hilos+=f'<path d="M{x1:.1f},{y1:.1f} Q{mx:.1f},{my:.1f} {x2:.1f},{y2:.1f}"/>'
+    marks=''
+    for a in (-128,-52,36,152,214,322):
+        ra=math.radians(a)
+        for off in (0,9):
+            r1,r2=100+off,110+off
+            marks+=f'<line x1="{cx+r1*math.cos(ra):.1f}" y1="{cy+r1*math.sin(ra):.1f}" x2="{cx+r2*math.cos(ra):.1f}" y2="{cy+r2*math.sin(ra):.1f}" opacity="{1 if off==0 else .45}"/>'
+    return (f'<svg style="position:absolute;left:0;top:0;z-index:2;pointer-events:none" width="1280" height="720">'
+            f'<circle cx="{cx}" cy="{cy}" r="90" fill="#FFE9EC" stroke="#FF5B6E" stroke-width="2"/>'
+            f'<circle cx="{cx+4}" cy="{cy-3}" r="90" fill="none" stroke="#FF5B6E" stroke-width="1.2" opacity=".35"/>'
+            f'<circle cx="{cx-3}" cy="{cy+4}" r="94" fill="none" stroke="#FF5B6E" stroke-width="1" opacity=".2"/>'
+            f'<g fill="none" stroke="#FF5B6E" stroke-width="1.3" stroke-linecap="round" opacity=".7">{hilos}</g>'
+            f'<path d="{d}" fill="none" stroke="#C62F45" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<g stroke="#FF5B6E" stroke-width="2.4" stroke-linecap="round">{marks}</g></svg>')
+
 def s_herramientas():
     tools = [("excel","Excel de cartera",90,190,-3),("bill","Software de facturación",330,170,2),("calc","Programa contable",640,178,-2),
              ("chat","WhatsApp personal",930,196,3),("bank","Portal del banco",120,300,2),("paper","Extractos en PDF",880,320,-2),
@@ -261,12 +295,12 @@ def s_herramientas():
     # flechas tenues hacia el equipo
     arrows = ''
     for _,_,x,y,_ in tools:
-        arrows += f'<line x1="{x+90}" y1="{y+30}" x2="640" y2="460" />'
+        arrows += f'<line x1="{x+90}" y1="{y+30}" x2="640" y2="434" />'
     svg = f'<svg style="position:absolute;left:0;top:0" width="1280" height="720"><g stroke="#C9CEDC" stroke-width="1.5" stroke-dasharray="3 6">{arrows}</g></svg>'
     return f'''<section class="slide" data-title="Una herramienta por necesidad" data-key="q-herramientas">
 {head("Así se trabaja hoy", "Una herramienta para <em>cada</em> necesidad")}
 {svg}{tt}
-<div class="team">{ico("team",DEEP,34)}Su equipo<br>lo une a mano</div>
+{nudo([(x+90,y+30) for _,_,x,y,_ in tools])}<div class="team"><span>Su equipo<br>lo une a mano</span></div>
 <div class="hand" style="left:700px;top:120px">…y nada habla con nada</div>
 <div class="num">3</div></section>'''
 
