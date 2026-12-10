@@ -1,0 +1,8 @@
+# La llave anon de Supabase es pública por diseño (va en el navegador).
+# Las tablas tienen RLS y sin permisos directos; todo pasa por funciones RPC que validan.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Llave anon pública de Supabase"
+paths = ['''js/config\.js''']
