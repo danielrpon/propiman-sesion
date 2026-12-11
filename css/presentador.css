@@ -76,7 +76,7 @@ blockquote cite{display:block;font:700 12.5px Manrope;font-style:normal;color:#5
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Botón de play del video: visible en pausa o al terminar */
-.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;padding:18px 30px 18px 24px;border:0;border-radius:999px;background:#FF5B6E;color:#fff;font:800 22px Manrope,system-ui,sans-serif;cursor:pointer;transition:opacity .2s ease,transform .2s cubic-bezier(.23,1,.32,1)}
-.vplay:hover{background:#F0485C}.vplay:active{transform:translate(-50%,-50%) scale(.97)}
+.vplay{position:absolute;right:140px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:14px;padding:18px 30px 18px 24px;border:0;border-radius:999px;background:#FF5B6E;color:#fff;font:800 22px Manrope,system-ui,sans-serif;cursor:pointer;transition:opacity .2s ease,transform .2s cubic-bezier(.23,1,.32,1)}
+.vplay:hover{background:#F0485C}.vplay:active{transform:translateY(-50%) scale(.97)}
 .vplay:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.vplaying .vplay{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.92)}
+.vplaying .vplay{opacity:0;pointer-events:none;transform:translateY(-50%) scale(.92)}
