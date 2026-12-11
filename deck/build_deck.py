@@ -602,12 +602,12 @@ pdf = base(False) + [s_cierre(11)]
 VIDEO = '''<section class="slide dark" data-title="Video de la plataforma"><video class="pv" src="media/propiman-demo.mp4" poster="media/propiman-demo.jpg" playsinline preload="auto" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover;background:#0D132D"></video><button type="button" class="vplay" aria-label="Reproducir video"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="#fff"/></svg><span>Ver video</span></button></section>'''
 live = base(True) + [VIDEO] + qslides() + [s_cierre(11)]
 PRES = f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>Propiman · Presentador</title><style>{CSS}</style><link rel="stylesheet" href="css/presentador.css?v=1210b"></head><body>{"".join(live)}
+<title>Propiman · Presentador</title><style>{CSS}</style><link rel="stylesheet" href="css/presentador.css?v=1210c"></head><body>{"".join(live)}
 <div class="ui pbar"><span class="pmv-dot" id="net"></span><span id="cnt"></span><span id="pp"></span><button id="bE">Exportar respuestas</button><button id="bR">Reiniciar</button><button id="bF">Pantalla completa</button></div>
 <div class="ui keym" id="key"><form id="kf"><b>Clave del presentador</b><input id="kin" type="password" autocomplete="current-password"><button>Entrar</button><small id="kmsg"></small></form></div>
 <div class="ui ptoast" id="ts"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/config.js?v=1210b"></script><script src="js/preguntas.js?v=1210b"></script><script src="js/api.js?v=1210b"></script><script src="js/presentador.js?v=1210b"></script></body></html>'''
+<script src="js/config.js?v=1210c"></script><script src="js/preguntas.js?v=1210c"></script><script src="js/api.js?v=1210c"></script><script src="js/presentador.js?v=1210c"></script></body></html>'''
 (sp/"presentador.html").write_text(PRES, encoding="utf-8")
 (sp/"_pdf.html").write_text(page(pdf, False), encoding="utf-8")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
