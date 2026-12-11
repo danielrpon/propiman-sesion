@@ -38,7 +38,9 @@
     }
   } : {
     estado: () => rpc('pmv_estado', { p_sesion: SES }),
-    unirse: (d) => rpc('pmv_unirse', { p_sesion: SES, p_nombre: d.nombre, p_correo: d.correo, p_ph: d.ph, p_tel: d.telefono }),
+    // Si la base aún no tiene el ingreso de 5 campos, entra con el de 2 (nombre + PH en el nombre) para no bloquear la sesión.
+    unirse: (d) => rpc('pmv_unirse', { p_sesion: SES, p_nombre: d.nombre, p_correo: d.correo, p_ph: d.ph, p_tel: d.telefono })
+      .catch(e => /pmv_unirse|PGRST202|schema cache/i.test(e.message) ? rpc('pmv_unirse', { p_sesion: SES, p_nombre: (d.nombre + ' · ' + d.ph).slice(0, 60) }) : Promise.reject(e)),
     responder: (p, k, v) => rpc('pmv_responder', { p_sesion: SES, p_part: p, p_pregunta: k, p_valor: v }),
     mias: (p) => rpc('pmv_mis_respuestas', { p_sesion: SES, p_part: p }),
     invitacion: (tok) => DEMO ? Promise.resolve(null) : rpc('pmv_invitacion', { p_token: tok }),
