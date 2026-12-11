@@ -74,6 +74,9 @@
         <button class="btn" type="submit">Entrar</button>${msg ? `<p class="err">${esc(msg)}</p>` : ''}
         <p class="help small">Solo Juan Camilo y Daniel ven estos datos. Los usamos para enviarle el resumen de la sesión.</p></form>`;
     const KD = KP + '::datos'; try { const d = JSON.parse(localStorage.getItem(KD) || '{}'); ['nm', 'ph', 'em', 'tl'].forEach(k => d[k] && ($('#' + k).value = d[k])); } catch (x) {}
+    // Invitación personal (?i=<código>): prellena lo que ya sabemos; el enlace genérico llega en blanco.
+    const tok = (new URLSearchParams(location.search).get('i') || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
+    if (tok && !msg) A.invitacion(tok).then(v => { if (!v) return; [['nm', v.nombre], ['ph', v.ph], ['em', v.correo], ['tl', v.telefono]].forEach(([k, x]) => { const el = $('#' + k); if (el && x && !el.value) el.value = x; }); const vacio = ['nm', 'ph', 'em', 'tl'].find(k => !$('#' + k).value); if (vacio) $('#' + vacio).focus(); }).catch(() => {});
     $('#jf').addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = { nombre: $('#nm').value.trim(), ph: $('#ph').value.trim(), correo: $('#em').value.trim().toLowerCase(), telefono: $('#tl').value.trim() };

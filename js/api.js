@@ -41,6 +41,7 @@
     unirse: (d) => rpc('pmv_unirse', { p_sesion: SES, p_nombre: d.nombre, p_correo: d.correo, p_ph: d.ph, p_tel: d.telefono }),
     responder: (p, k, v) => rpc('pmv_responder', { p_sesion: SES, p_part: p, p_pregunta: k, p_valor: v }),
     mias: (p) => rpc('pmv_mis_respuestas', { p_sesion: SES, p_part: p }),
+    invitacion: (tok) => DEMO ? Promise.resolve(null) : rpc('pmv_invitacion', { p_token: tok }),
     admin: (clave, op, arg) => rpc('pmv_admin', { p_sesion: SES, p_clave: clave, p_op: op, p_arg: arg ?? null })
   };
   api.SES = SES; api.DEMO = DEMO;

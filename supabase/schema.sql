@@ -118,3 +118,22 @@ grant execute on function pmv_estado(text), pmv_unirse(text, text, text, text, t
 -- insert into pmv_sesiones (id, nombre, clave_hash)
 -- values ('jd-dic26', 'Propiman · Sesión de valor', extensions.crypt('<<CLAVE>>', extensions.gen_salt('bf')));
 -- ============================================================
+
+-- ---- Invitaciones personales (10-dic): ?i=<código> prellena el formulario de ingreso.
+-- Los datos viven aquí, nunca en el enlace ni en el repo. El enlace sin ?i= llega en blanco.
+create table if not exists pmv_invitaciones (
+  token text primary key check (length(token) between 16 and 40),
+  sesion text not null references pmv_sesiones(id) on delete cascade,
+  nombre text, correo text, ph text, telefono text,
+  creada timestamptz not null default now()
+);
+alter table pmv_invitaciones enable row level security;
+revoke all on pmv_invitaciones from anon, authenticated;
+
+create or replace function pmv_invitacion(p_token text) returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object('sesion', sesion, 'nombre', nombre, 'correo', correo, 'ph', ph, 'telefono', telefono)
+  from pmv_invitaciones where token = p_token and length(p_token) >= 16;
+$$;
+revoke all on function pmv_invitacion(text) from public;
+grant execute on function pmv_invitacion(text) to anon, authenticated;
