@@ -25,7 +25,7 @@
     try { await A.admin(clave, 'actual', k); lastPush = k; setNet(true); } catch (e) { setNet(false, e); }
   }
   function setNet(ok, e) {
-    const d = $('#net'); d.className = 'net ' + (ok ? 'ok' : 'ko');
+    const d = $('#net'); d.className = 'pmv-dot ' + (ok ? 'ok' : 'ko');
     d.title = ok ? 'Conectado' : 'Sin conexión' + (e ? ': ' + e.message : '');
     if (e && e.code === 'clave') { clave = null; try { sessionStorage.removeItem(KC); } catch (x) {} askKey('Clave incorrecta'); }
   }
@@ -167,7 +167,13 @@
     else if (e.key === 'f' || e.key === 'F') fs();
     else if (e.key === 'o' || e.key === 'O') document.body.classList.toggle('sin-ov');
   });
-  document.querySelectorAll('video.pv').forEach(v => v.addEventListener('click', () => v.paused ? v.play() : v.pause()));
+  document.querySelectorAll('video.pv').forEach(v => {
+    const sec = v.closest('section'), b = sec.querySelector('.vplay');
+    const sync = () => sec.classList.toggle('vplaying', !v.paused && !v.ended);
+    ['play', 'playing', 'pause', 'ended'].forEach(e => v.addEventListener(e, sync));
+    v.addEventListener('click', () => v.paused ? v.play() : v.pause());
+    b && b.addEventListener('click', (e) => { e.stopPropagation(); if (v.ended) v.currentTime = 0; v.play().catch(() => {}); });
+  });
   addEventListener('resize', fit);
   if (A.DEMO) A.onLocal(pull);
   i = Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1);
